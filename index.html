@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI IPA Kelas 9 — Bioteknologi | Farida Andriana B.S</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1E293B',
+              900: '#0F172A',
+            },
+            coral: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            },
+            bioteal: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle grid background for scientific feel */
+    .bg-science-grid {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Smooth animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 100;
+      pointer-events: none;
+      animation: confettiFall 2.5s linear forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748B; }
+
+    /* Print Styles for Reflection Summary Card */
+    @media print {
+      body * { visibility: hidden; }
+      #print-summary-area, #print-summary-area * { visibility: visible; }
+      #print-summary-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 2px solid #0F172A !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-science-grid min-h-screen flex flex-col selection:bg-bioteal-100 selection:text-bioteal-700">
+
+  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
+  <section id="login-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-12 animate-pop">
+      <!-- Left Visual Banner -->
+      <div class="md:col-span-5 bg-gradient-to-br from-navy-900 via-bioteal-700 to-bioteal-600 p-8 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-40 h-40 bg-white/10 rounded-full blur-xl"></div>
+        <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-coral-500/20 rounded-full blur-xl"></div>
+
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wider uppercase mb-4 backdrop-blur-sm">
+            🧬 IPA SMP Kelas IX • Semester 2
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-black leading-tight mb-3">
+            BIOTEKNOLOGI
+          </h1>
+          <p class="text-bioteal-50 text-sm leading-relaxed">
+            Media Pembelajaran Interaktif (MPI) — Jelajahi pemanfaatan makhluk hidup & teknologi untuk kehidupan manusia.
+          </p>
+        </div>
+
+        <!-- Custom DNA & Microbe SVG Illustration -->
+        <div class="my-6 flex justify-center relative z-10 animate-float">
+          <svg class="w-44 h-44 drop-shadow-lg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="86" fill="white" fill-opacity="0.1" stroke="white" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="6 6"/>
+            <!-- DNA Helix -->
+            <path d="M65 35 C135 55, 135 95, 65 115 C135 135, 135 165, 65 175" stroke="#5EEAD4" stroke-width="8" stroke-linecap="round"/>
+            <path d="M135 35 C65 55, 65 95, 135 115 C65 135, 65 165, 135 175" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+            <line x1="82" y1="55" x2="118" y2="55" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <line x1="75" y1="75" x2="125" y2="75" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <line x1="82" y1="95" x2="118" y2="95" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <line x1="82" y1="135" x2="118" y2="135" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <line x1="75" y1="155" x2="125" y2="155" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <!-- Floating Microbe & Leaf Badges -->
+            <circle cx="42" cy="70" r="16" fill="#F97316"/>
+            <circle cx="38" cy="66" r="3" fill="white"/>
+            <circle cx="46" cy="74" r="2.5" fill="white"/>
+            <circle cx="160" cy="128" r="18" fill="#10B981"/>
+            <path d="M153 133 C153 122, 165 120, 168 120 C168 128, 163 135, 153 133Z" fill="white"/>
+          </svg>
+        </div>
+
+        <div class="relative z-10 border-t border-white/20 pt-4 text-xs text-bioteal-50">
+          <p class="font-bold text-white">FARIDA ANDRIANA B.S</p>
+          <p>Guru IPA • SMPN 1 Kelumpang Barat</p>
+        </div>
+      </div>
+
+      <!-- Right Login Form -->
+      <div class="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
+        <div class="mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Selamat Datang, Siswa Hebat!</h2>
+          <p class="text-slate-500 mt-1 text-sm sm:text-base">Masukkan identitasmu untuk memulai pembelajaran interaktif.</p>
+        </div>
+
+        <form id="login-form" class="space-y-5" novalidate>
+          <div>
+            <label for="input-nama" class="block text-sm font-bold text-slate-700 mb-2">Nama Lengkap Siswa</label>
+            <input type="text" id="input-nama" placeholder="Contoh: Ahmad Fauzan"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-bioteal-600 focus:ring-4 focus:ring-bioteal-100 outline-none text-base font-medium transition" />
+          </div>
+
+          <div>
+            <label for="input-absen" class="block text-sm font-bold text-slate-700 mb-2">No. Absen</label>
+            <input type="number" id="input-absen" min="1" max="99" placeholder="Contoh: 12"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-bioteal-600 focus:ring-4 focus:ring-bioteal-100 outline-none text-base font-medium transition" />
+          </div>
+
+          <!-- Inline Validation Error -->
+          <div id="login-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-semibold flex items-center gap-2">
+            <span>⚠️</span>
+            <span id="login-error-text">Mohon isi Nama Lengkap dan No. Absen terlebih dahulu.</span>
+          </div>
+
+          <button type="submit"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-bioteal-600 to-bioteal-700 hover:from-bioteal-700 hover:to-navy-900 text-white font-extrabold text-lg shadow-lg shadow-bioteal-600/25 active:scale-[0.98] transition flex items-center justify-center gap-3">
+            <span>Masuk ke Pembelajaran</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </form>
+
+        <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-500">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 font-semibold">✅ Ramah Layar Sentuh PID</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 font-semibold">🎮 Game 1P & 2P Split-Screen</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 font-semibold">📝 Evaluasi & Refleksi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. APLIKASI UTAMA (SETELAH LOGIN) ==================== -->
+  <div id="main-app" class="hidden flex-1 flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+          <!-- Brand -->
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-bioteal-600 to-navy-900 flex items-center justify-center text-white shadow-md">
+              <span class="text-xl">🧬</span>
+            </div>
+            <div>
+              <h1 class="font-black text-navy-900 text-base sm:text-lg leading-tight">IPA: BIOTEKNOLOGI</h1>
+              <p class="text-xs font-semibold text-slate-500">Kelas IX • Semester 2</p>
+            </div>
+          </div>
+
+          <!-- Student Info & Controls -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button id="btn-sound-toggle" onclick="toggleSound()" title="Suara Efek Game"
+              class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-1.5">
+              <span id="sound-icon">🔊</span>
+              <span class="hidden sm:inline" id="sound-label">Suara</span>
+            </button>
+
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-bioteal-50 border border-bioteal-200">
+              <div class="w-7 h-7 rounded-full bg-bioteal-600 text-white font-extrabold text-xs flex items-center justify-center" id="nav-absen-badge">00</div>
+              <div class="leading-tight">
+                <p class="text-xs font-extrabold text-navy-900 max-w-[120px] sm:max-w-[180px] truncate" id="nav-student-name">Siswa</p>
+                <p class="text-[10px] font-semibold text-bioteal-700">No. Absen <span id="nav-student-absen">-</span></p>
+              </div>
+            </div>
+
+            <button onclick="logoutStudent()"
+              class="px-3.5 py-2.5 rounded-xl bg-coral-50 hover:bg-coral-100 text-coral-700 font-bold text-xs sm:text-sm border border-coral-200 transition">
+              Keluar
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Navigation Tabs (Touch-Friendly) -->
+        <nav class="flex items-center gap-2 overflow-x-auto pb-3 pt-1" aria-label="Menu Utama">
+          <button onclick="switchTab('identitas')" id="tab-identitas"
+            class="nav-tab shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2">
+            <span>👩‍🏫</span> Identitas
+          </button>
+          <button onclick="switchTab('materi')" id="tab-materi"
+            class="nav-tab shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2">
+            <span>📚</span> Materi
+          </button>
+          <button onclick="switchTab('game')" id="tab-game"
+            class="nav-tab shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2">
+            <span>🎮</span> Game Edukasi
+          </button>
+          <button onclick="switchTab('latihan')" id="tab-latihan"
+            class="nav-tab shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2">
+            <span>📝</span> Soal Latihan
+          </button>
+          <button onclick="switchTab('refleksi')" id="tab-refleksi"
+            class="nav-tab shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2">
+            <span>🌟</span> Refleksi
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- ==================== TAB 1: IDENTITAS ==================== -->
+      <section id="panel-identitas" class="tab-panel animate-pop space-y-6">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-navy-900 via-bioteal-700 to-bioteal-600 p-6 sm:p-8 text-white">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">Profil Media Pembelajaran</span>
+            <h2 class="text-2xl sm:text-3xl font-black">Identitas Penyusun & Mata Pelajaran</h2>
+          </div>
+
+          <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Profile Card -->
+            <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center text-center">
+              <div class="w-24 h-24 rounded-full bg-gradient-to-br from-coral-500 to-bioteal-600 p-1 shadow-lg mb-4">
+                <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-4xl">
+                  👩‍🏫
+                </div>
+              </div>
+              <h3 class="text-xl font-black text-navy-900">Farida Andriana B.S</h3>
+              <p class="text-bioteal-700 font-bold text-sm mt-1">Guru Ilmu Pengetahuan Alam (IPA)</p>
+              <p class="text-slate-500 text-sm font-medium mt-0.5">SMPN 1 Kelumpang Barat</p>
+
+              <div class="w-full mt-6 pt-5 border-t border-slate-200 space-y-2.5 text-left text-sm">
+                <div class="flex justify-between">
+                  <span class="text-slate-500 font-medium">Mata Pelajaran</span>
+                  <span class="font-bold text-navy-900">IPA (Biologi)</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-500 font-medium">Kelas / Semester</span>
+                  <span class="font-bold text-navy-900">IX (9) / Semester 2</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-500 font-medium">Materi Pokok</span>
+                  <span class="font-bold text-bioteal-700">Bioteknologi</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tujuan Pembelajaran & Peta Konsep -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="bg-bioteal-50/70 rounded-2xl p-6 border border-bioteal-200">
+                <h4 class="font-extrabold text-bioteal-700 text-lg mb-3 flex items-center gap-2">
+                  <span>🎯</span> Tujuan Pembelajaran
+                </h4>
+                <ul class="space-y-2.5 text-slate-700 text-sm sm:text-base">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-bioteal-600 font-bold">1.</span>
+                    <span>Menjelaskan pengertian dan tujuan utama bioteknologi dalam kehidupan sehari-hari.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-bioteal-600 font-bold">2.</span>
+                    <span>Membedakan karakteristik, proses, serta contoh produk <strong>Bioteknologi Konvensional</strong> dan <strong>Bioteknologi Modern</strong>.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-bioteal-600 font-bold">3.</span>
+                    <span>Mengidentifikasi peran mikroorganisme (jamur & bakteri) dalam fermentasi pangan.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-bioteal-600 font-bold">4.</span>
+                    <span>Menganalisis penerapan bioteknologi di berbagai bidang (pangan, industri, pertanian, peternakan, dan reproduksi).</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Peta Konsep Ringkas -->
+              <div class="bg-white rounded-2xl p-6 border-2 border-slate-200">
+                <h4 class="font-extrabold text-navy-900 text-lg mb-4 flex items-center gap-2">
+                  <span>🗺️</span> Peta Konsep Ringkas
+                </h4>
+                <div class="flex flex-col items-center">
+                  <div class="px-5 py-2.5 rounded-xl bg-navy-900 text-white font-extrabold text-sm shadow">
+                    BIOTEKNOLOGI
+                  </div>
+                  <div class="w-0.5 h-5 bg-slate-300"></div>
+                  <div class="w-3/4 h-0.5 bg-slate-300"></div>
+                  <div class="grid grid-cols-2 gap-4 w-full mt-3">
+                    <div class="bg-coral-50 border-2 border-coral-200 rounded-xl p-3 text-center">
+                      <p class="font-extrabold text-coral-700 text-sm">Konvensional</p>
+                      <p class="text-xs text-slate-600 mt-1">Organisme utuh, fermentasi alami, alat sederhana (Tempe, Yogurt, Kecap)</p>
+                    </div>
+                    <div class="bg-bioteal-50 border-2 border-bioteal-200 rounded-xl p-3 text-center">
+                      <p class="font-extrabold text-bioteal-700 text-sm">Modern</p>
+                      <p class="text-xs text-slate-600 mt-1">Rekayasa genetika/DNA, alat canggih (Insulin, Transgenik, Bayi Tabung)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MATERI INTERAKTIF ==================== -->
+      <section id="panel-materi" class="tab-panel hidden animate-pop space-y-6">
+        <!-- Sub-tab Navigation -->
+        <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-2">
+          <button onclick="switchMateriSub('pengertian')" id="sub-pengertian" class="materi-sub-btn px-4 py-3 rounded-xl font-bold text-sm transition text-center">
+            1. Pengertian & Tujuan
+          </button>
+          <button onclick="switchMateriSub('konvensional')" id="sub-konvensional" class="materi-sub-btn px-4 py-3 rounded-xl font-bold text-sm transition text-center">
+            2. Konvensional
+          </button>
+          <button onclick="switchMateriSub('modern')" id="sub-modern" class="materi-sub-btn px-4 py-3 rounded-xl font-bold text-sm transition text-center">
+            3. Modern
+          </button>
+          <button onclick="switchMateriSub('perbandingan')" id="sub-perbandingan" class="materi-sub-btn px-4 py-3 rounded-xl font-bold text-sm transition text-center">
+            4. Perbandingan & Bidang
+          </button>
+        </div>
+
+        <!-- SUB A: PENGERTIAN & TUJUAN -->
+        <div id="materi-pengertian" class="materi-sub-panel space-y-6 animate-pop">
+          <!-- Rumus Visual -->
+          <div class="bg-gradient-to-r from-navy-900 via-bioteal-700 to-bioteal-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+            <p class="text-center text-xs font-bold uppercase tracking-widest text-bioteal-100 mb-4">Rumus Utama Bioteknologi</p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-center">
+              <div class="bg-white/15 backdrop-blur-sm px-6 py-4 rounded-2xl border border-white/20 w-full md:w-auto">
+                <div class="text-3xl mb-1">🦠</div>
+                <div class="font-extrabold text-lg">Makhluk Hidup</div>
+                <div class="text-xs text-bioteal-100">Mikroorganisme, Sel, Enzim, DNA</div>
+              </div>
+              <div class="text-3xl font-black text-amber-300">+</div>
+              <div class="bg-white/15 backdrop-blur-sm px-6 py-4 rounded-2xl border border-white/20 w-full md:w-auto">
+                <div class="text-3xl mb-1">🔬</div>
+                <div class="font-extrabold text-lg">Teknologi</div>
+                <div class="text-xs text-bioteal-100">Fermentasi, Rekayasa & Alat</div>
+              </div>
+              <div class="text-3xl font-black text-amber-300">=</div>
+              <div class="bg-amber-400 text-navy-900 px-6 py-4 rounded-2xl shadow-lg w-full md:w-auto">
+                <div class="text-3xl mb-1">✨</div>
+                <div class="font-black text-lg">Produk Bermanfaat</div>
+                <div class="text-xs font-bold text-navy-800">Barang & Jasa bagi Manusia</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Penjelasan & Contoh Visual -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+              <h3 class="text-2xl font-black text-navy-900">Apa itu Bioteknologi?</h3>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Bioteknologi</strong> berasal dari kata <em>Bio</em> (makhluk hidup) dan <em>Teknologi</em> (metode/alat pengolahan). Bioteknologi adalah pemanfaatan makhluk hidup secara <strong>utuh</strong> maupun <strong>bagian-bagiannya</strong> (seperti enzim, sel, atau DNA) melalui prinsip ilmiah untuk menghasilkan produk dan jasa yang bermanfaat bagi manusia.
+              </p>
+              <div class="p-4 rounded-2xl bg-bioteal-50 border border-bioteal-200">
+                <h4 class="font-extrabold text-bioteal-700 mb-1">🎯 Tujuan Utama Bioteknologi</h4>
+                <p class="text-sm text-slate-700">
+                  Meningkatkan pemanfaatan organisme, sel, dan molekul biologis guna menghasilkan barang atau jasa yang lebih berkualitas, efisien, serta membantu memecahkan masalah pangan, kesehatan, dan lingkungan.
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              <div class="bg-coral-50 rounded-2xl p-5 border border-coral-200 flex items-center gap-4">
+                <div class="w-20 h-20 shrink-0 bg-white rounded-xl p-2 shadow-sm flex items-center justify-center" id="svg-preview-tempe"></div>
+                <div>
+                  <span class="text-xs font-bold uppercase text-coral-600">Organisme Utuh</span>
+                  <h4 class="font-extrabold text-navy-900">Jamur <em>Rhizopus oryzae</em></h4>
+                  <p class="text-xs text-slate-600 mt-1">Digunakan langsung untuk fermentasi kedelai menjadi <strong>Tempe</strong>.</p>
+                </div>
+              </div>
+              <div class="bg-bioteal-50 rounded-2xl p-5 border border-bioteal-200 flex items-center gap-4">
+                <div class="w-20 h-20 shrink-0 bg-white rounded-xl p-2 shadow-sm flex items-center justify-center" id="svg-preview-nata"></div>
+                <div>
+                  <span class="text-xs font-bold uppercase text-bioteal-600">Organisme Utuh</span>
+                  <h4 class="font-extrabold text-navy-900">Bakteri <em>Acetobacter xylinum</em></h4>
+                  <p class="text-xs text-slate-600 mt-1">Memfermentasi air kelapa menjadi <strong>Nata de coco</strong> yang kenyal.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB B: BIOTEKNOLOGI KONVENSIONAL -->
+        <div id="materi-konvensional" class="materi-sub-panel hidden space-y-6 animate-pop">
+          <div class="bg-gradient-to-r from-coral-600 to-coral-500 rounded-3xl p-6 sm:p-8 text-white shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase mb-2">Prinsip Alami / Fermentasi</span>
+                <h3 class="text-2xl sm:text-3xl font-black">Bioteknologi Konvensional</h3>
+                <p class="text-coral-50 text-sm mt-1">Memanfaatkan mikroorganisme secara langsung dan utuh tanpa rekayasa genetika rumit.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs font-bold shrink-0">
+                <div class="bg-white/15 px-3 py-2 rounded-xl">✅ Organisme utuh & alami</div>
+                <div class="bg-white/15 px-3 py-2 rounded-xl">✅ Fermentasi & alat sederhana</div>
+                <div class="bg-white/15 px-3 py-2 rounded-xl">✅ Tanpa keahlian khusus</div>
+                <div class="bg-white/15 px-3 py-2 rounded-xl">✅ Biaya murah & skala kecil</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm font-bold text-slate-500 mb-3">👆 Klik atau sentuh kartu produk di bawah untuk melihat detail proses & mikroorganismenya:</p>
+            <div id="grid-konvensional" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+          </div>
+
+          <!-- Detail Box Konvensional -->
+          <div id="detail-konvensional" class="bg-white rounded-3xl p-6 border-2 border-coral-200 shadow-sm flex flex-col sm:flex-row items-center gap-6">
+            <div id="detail-konv-svg" class="w-28 h-28 shrink-0 bg-coral-50 rounded-2xl p-3 flex items-center justify-center"></div>
+            <div>
+              <span class="px-3 py-1 rounded-full bg-coral-100 text-coral-700 text-xs font-extrabold uppercase">Detail Produk Konvensional</span>
+              <h4 id="detail-konv-title" class="text-2xl font-black text-navy-900 mt-2">Tempe</h4>
+              <p id="detail-konv-microbe" class="text-coral-600 font-bold text-sm mt-0.5">Mikroorganisme: Jamur Rhizopus oryzae</p>
+              <p id="detail-konv-desc" class="text-slate-600 text-sm mt-2 leading-relaxed">Kedelai rebus difermentasi oleh hifa jamur Rhizopus oryzae sehingga biji kedelai menyatu padat dan proteinnya lebih mudah dicerna tubuh.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB C: BIOTEKNOLOGI MODERN -->
+        <div id="materi-modern" class="materi-sub-panel hidden space-y-6 animate-pop">
+          <div class="bg-gradient-to-r from-bioteal-700 to-bioteal-500 rounded-3xl p-6 sm:p-8 text-white shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase mb-2">Rekayasa Genetika & Reproduksi</span>
+                <h3 class="text-2xl sm:text-3xl font-black">Bioteknologi Modern</h3>
+                <p class="text-bioteal-50 text-sm mt-1">Memanfaatkan bagian tertentu dari makhluk hidup (DNA, gen, atau enzim) dengan teknologi canggih.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs font-bold shrink-0">
+                <div class="bg-white/15 px-3 py-2 rounded-xl">🧬 Bagian sel/gen & rekayasa</div>
+                <div class="bg-white/15 px-3 py-2 rounded-xl">🔬 Alat canggih & lab steril</div>
+                <div class="bg-white/15 px-3 py-2 rounded-xl">👩‍🔬 Butuh keahlian khusus</div>
+                <div class="bg-white/15 px-3 py-2 rounded-xl">🏭 Biaya mahal & skala besar</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm font-bold text-slate-500 mb-3">👆 Klik atau sentuh kartu produk di bawah untuk melihat penjelasan teknologinya:</p>
+            <div id="grid-modern" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+          </div>
+
+          <!-- Detail Box Modern -->
+          <div id="detail-modern" class="bg-white rounded-3xl p-6 border-2 border-bioteal-200 shadow-sm flex flex-col sm:flex-row items-center gap-6">
+            <div id="detail-mod-svg" class="w-28 h-28 shrink-0 bg-bioteal-50 rounded-2xl p-3 flex items-center justify-center"></div>
+            <div>
+              <span class="px-3 py-1 rounded-full bg-bioteal-100 text-bioteal-700 text-xs font-extrabold uppercase">Detail Produk Modern</span>
+              <h4 id="detail-mod-title" class="text-2xl font-black text-navy-900 mt-2">Hormon Insulin Sintetik</h4>
+              <p id="detail-mod-tech" class="text-bioteal-600 font-bold text-sm mt-0.5">Teknologi: Rekayasa Genetika (DNA Rekombinan)</p>
+              <p id="detail-mod-desc" class="text-slate-600 text-sm mt-2 leading-relaxed">Gen penghasil insulin manusia disisipkan ke dalam plasmid bakteri (E. coli) sehingga bakteri mampu memproduksi hormon insulin murni dalam jumlah besar untuk penderita diabetes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB D: PERBANDINGAN & PENERAPAN BIDANG -->
+        <div id="materi-perbandingan" class="materi-sub-panel hidden space-y-8 animate-pop">
+          <!-- Tabel Perbandingan -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-slate-200 bg-slate-50">
+              <h3 class="text-xl font-black text-navy-900">📊 Tabel Perbandingan Bioteknologi Konvensional vs Modern</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-navy-900 text-white text-sm">
+                    <th class="p-4 font-bold">Aspek Pembeda</th>
+                    <th class="p-4 font-bold bg-coral-600">Bioteknologi Konvensional</th>
+                    <th class="p-4 font-bold bg-bioteal-700">Bioteknologi Modern</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-sm">
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-4 font-bold text-navy-900">Objek Biologis</td>
+                    <td class="p-4 text-slate-700">Organisme secara utuh & langsung</td>
+                    <td class="p-4 text-slate-700">Bagian tertentu (DNA, gen, sel, enzim)</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-4 font-bold text-navy-900">Prinsip & Teknik</td>
+                    <td class="p-4 text-slate-700">Fermentasi alami</td>
+                    <td class="p-4 text-slate-700">Rekayasa genetika (DNA rekombinan) & reproduksi</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-4 font-bold text-navy-900">Peralatan & Keahlian</td>
+                    <td class="p-4 text-slate-700">Alat sederhana, tanpa keahlian khusus</td>
+                    <td class="p-4 text-slate-700">Alat canggih, lab steril, perlu keahlian khusus</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-4 font-bold text-navy-900">Biaya & Skala</td>
+                    <td class="p-4 text-slate-700">Biaya relatif murah, skala kecil/rumah tangga</td>
+                    <td class="p-4 text-slate-700">Biaya tinggi, skala industri besar</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-4 font-bold text-navy-900">Contoh Produk</td>
+                    <td class="p-4 text-slate-700">Tempe, Nata de coco, Yogurt, Tapai, Kecap</td>
+                    <td class="p-4 text-slate-700">Insulin sintetik, Tanaman transgenik, Bayi tabung, Inseminasi buatan</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 5 Bidang Penerapan -->
+          <div>
+            <h3 class="text-xl font-black text-navy-900 mb-4">🌍 5 Bidang Penerapan Bioteknologi</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 hover:shadow-md transition">
+                <div class="text-3xl mb-3">🧀</div>
+                <h4 class="font-extrabold text-amber-900 text-base">Pangan</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Pembuatan tempe, yogurt, keju, kecap, tapai, dan nata de coco melalui fermentasi.</p>
+              </div>
+              <div class="bg-slate-100 border-2 border-slate-300 rounded-2xl p-5 hover:shadow-md transition">
+                <div class="text-3xl mb-3">🏭</div>
+                <h4 class="font-extrabold text-slate-900 text-base">Industri</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Produksi enzim industri, bioetanol, serta bioremediasi (bakteri pengurai limbah).</p>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 hover:shadow-md transition">
+                <div class="text-3xl mb-3">🌾</div>
+                <h4 class="font-extrabold text-emerald-900 text-base">Pertanian</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Tanaman transgenik tahan hama, kultur jaringan, dan pupuk hayati.</p>
+              </div>
+              <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-5 hover:shadow-md transition">
+                <div class="text-3xl mb-3">🐄</div>
+                <h4 class="font-extrabold text-orange-900 text-base">Peternakan</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Inseminasi buatan untuk ternak unggul, vaksin ternak, dan kloning.</p>
+              </div>
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 hover:shadow-md transition">
+                <div class="text-3xl mb-3">🧬</div>
+                <h4 class="font-extrabold text-sky-900 text-base">Reproduksi</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Bayi tabung (IVF), inseminasi buatan, serta rekayasa hormon reproduksi & kesehatan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: GAME EDUKASI (1P & 2P SPLIT-SCREEN PID) ==================== -->
+      <section id="panel-game" class="tab-panel hidden animate-pop space-y-6">
+        <!-- Mode Switcher (1 Player vs 2 Player PID) -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-navy-900 flex items-center gap-2">
+              <span>🎮</span> Arena Game Edukasi Bioteknologi
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500">Pilih mode bermain di bawah. Mode 2 Player dirancang khusus untuk duel di 1 layar PID!</p>
+          </div>
+
+          <div class="flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200 w-full md:w-auto">
+            <button onclick="setGameMode(1)" id="btn-mode-1p"
+              class="flex-1 md:flex-none px-5 py-3 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2">
+              <span>👤</span> 1 Player (Solo)
+            </button>
+            <button onclick="setGameMode(2)" id="btn-mode-2p"
+              class="flex-1 md:flex-none px-5 py-3 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2">
+              <span>👥</span> 2 Player (Duel PID)
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Game Selector Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <button onclick="selectGame('aducepat')" id="gcard-aducepat"
+            class="game-card p-4 rounded-2xl border-2 text-left transition hover:shadow-md flex flex-col justify-between">
+            <div class="text-3xl mb-2">⚡</div>
+            <div>
+              <h3 class="font-extrabold text-navy-900 text-sm sm:text-base">Adu Cepat</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Kuis kilat menuju garis finis!</p>
+            </div>
+          </button>
+
+          <button onclick="selectGame('tebakgambar')" id="gcard-tebakgambar"
+            class="game-card p-4 rounded-2xl border-2 text-left transition hover:shadow-md flex flex-col justify-between">
+            <div class="text-3xl mb-2">🖼️</div>
+            <div>
+              <h3 class="font-extrabold text-navy-900 text-sm sm:text-base">Pilihan Gambar</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Tebak ilustrasi produk & mikroba</p>
+            </div>
+          </button>
+
+          <button onclick="selectGame('puzzle')" id="gcard-puzzle"
+            class="game-card p-4 rounded-2xl border-2 text-left transition hover:shadow-md flex flex-col justify-between">
+            <div class="text-3xl mb-2">🧩</div>
+            <div>
+              <h3 class="font-extrabold text-navy-900 text-sm sm:text-base">Susun Puzzle</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Puzzle 3x3 ramah sentuh PID</p>
+            </div>
+          </button>
+
+          <button onclick="selectGame('pilahcepat')" id="gcard-pilahcepat"
+            class="game-card p-4 rounded-2xl border-2 text-left transition hover:shadow-md flex flex-col justify-between">
+            <div class="text-3xl mb-2">⚖️</div>
+            <div>
+              <h3 class="font-extrabold text-navy-900 text-sm sm:text-base">Pilah Cepat</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Konvensional vs Modern</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Active Game Stage -->
+        <div id="game-stage" class="bg-white rounded-3xl border-2 border-slate-200 shadow-lg p-4 sm:p-6 min-h-[420px]">
+          <!-- Dynamic Game Content Rendered Here -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: SOAL LATIHAN ==================== -->
+      <section id="panel-latihan" class="tab-panel hidden animate-pop space-y-6">
+        <div class="bg-gradient-to-r from-navy-900 to-bioteal-700 rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase mb-2">Evaluasi Pembelajaran</span>
+            <h2 class="text-2xl sm:text-3xl font-black">Soal Latihan Bioteknologi</h2>
+            <p class="text-bioteal-100 text-sm mt-1">10 Soal Pilihan Ganda (60%) + 5 Soal Isian Singkat (40%)</p>
+          </div>
+          <div id="quiz-score-pill" class="hidden bg-white text-navy-900 px-6 py-3 rounded-2xl text-center shadow-lg">
+            <p class="text-xs font-bold text-slate-500 uppercase">Nilai Akhir</p>
+            <p class="text-3xl font-black text-bioteal-700" id="quiz-score-display">0</p>
+          </div>
+        </div>
+
+        <!-- Result Banner (Hidden until submitted) -->
+        <div id="quiz-result-banner" class="hidden bg-white rounded-3xl p-6 border-2 border-bioteal-500 shadow-md space-y-4">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-black text-navy-900" id="quiz-feedback-title">Hasil Evaluasi</h3>
+              <p class="text-sm text-slate-600" id="quiz-feedback-detail"></p>
+            </div>
+            <button onclick="resetQuiz()" class="px-5 py-3 rounded-xl bg-coral-600 hover:bg-coral-700 text-white font-bold text-sm shadow transition">
+              🔄 Ulangi Latihan
+            </button>
+          </div>
+        </div>
+
+        <!-- Bagian A: Pilihan Ganda -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          <div class="border-b border-slate-200 pb-4">
+            <h3 class="text-xl font-black text-navy-900">Bagian A: Pilihan Ganda (10 Soal)</h3>
+            <p class="text-sm text-slate-500">Pilihlah satu jawaban yang paling tepat (A, B, C, atau D).</p>
+          </div>
+          <div id="mc-questions-container" class="space-y-6"></div>
+        </div>
+
+        <!-- Bagian B: Isian Singkat -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          <div class="border-b border-slate-200 pb-4">
+            <h3 class="text-xl font-black text-navy-900">Bagian B: Isian Singkat (5 Soal)</h3>
+            <p class="text-sm text-slate-500">Ketik jawaban singkat yang tepat pada kolom yang tersedia.</p>
+          </div>
+          <div id="short-questions-container" class="space-y-5"></div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex justify-center pt-2">
+          <button id="btn-submit-quiz" onclick="gradeQuiz()"
+            class="px-8 py-4 rounded-2xl bg-gradient-to-r from-bioteal-600 to-navy-900 hover:opacity-95 text-white font-black text-lg shadow-xl transition active:scale-95">
+            ✅ Selesai & Periksa Nilai
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: REFLEKSI ==================== -->
+      <section id="panel-refleksi" class="tab-panel hidden animate-pop space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8 no-print">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-bioteal-100 text-bioteal-700 text-xs font-extrabold uppercase mb-2">Refleksi Diri</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-navy-900">Bagaimana Pemahamanmu Hari Ini?</h2>
+            <p class="text-slate-500 text-sm mt-1">Isi refleksi berikut untuk melihat Kartu Ringkasan Belajarmu.</p>
+          </div>
+
+          <!-- 1. Skala Pemahaman -->
+          <div>
+            <label class="block font-extrabold text-navy-900 mb-3">1. Tingkat Pemahaman Materi Bioteknologi:</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="reflection-mood-group">
+              <button type="button" onclick="selectMood('Sangat Paham', '🤩')" class="mood-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-bioteal-500 text-center transition">
+                <div class="text-4xl mb-1">🤩</div>
+                <div class="font-bold text-sm text-navy-900">Sangat Paham</div>
+              </button>
+              <button type="button" onclick="selectMood('Paham', '😊')" class="mood-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-bioteal-500 text-center transition">
+                <div class="text-4xl mb-1">😊</div>
+                <div class="font-bold text-sm text-navy-900">Paham</div>
+              </button>
+              <button type="button" onclick="selectMood('Cukup Paham', '🤔')" class="mood-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-bioteal-500 text-center transition">
+                <div class="text-4xl mb-1">🤔</div>
+                <div class="font-bold text-sm text-navy-900">Cukup Paham</div>
+              </button>
+              <button type="button" onclick="selectMood('Perlu Belajar Lagi', '😅')" class="mood-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-bioteal-500 text-center transition">
+                <div class="text-4xl mb-1">😅</div>
+                <div class="font-bold text-sm text-navy-900">Perlu Belajar Lagi</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Checklist Capaian Belajar -->
+          <div>
+            <label class="block font-extrabold text-navy-900 mb-3">2. Centang Capaian Belajar yang Sudah Kamu Kuasai:</label>
+            <div class="space-y-2.5">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-bioteal-50 transition">
+                <input type="checkbox" class="ref-check w-5 h-5 accent-bioteal-600 rounded" value="Memahami pengertian dan tujuan bioteknologi" />
+                <span class="text-sm font-medium text-slate-700">Saya memahami pengertian dan tujuan bioteknologi.</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-bioteal-50 transition">
+                <input type="checkbox" class="ref-check w-5 h-5 accent-bioteal-600 rounded" value="Dapat membedakan bioteknologi konvensional dan modern" />
+                <span class="text-sm font-medium text-slate-700">Saya dapat membedakan bioteknologi konvensional dan modern.</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-bioteal-50 transition">
+                <input type="checkbox" class="ref-check w-5 h-5 accent-bioteal-600 rounded" value="Mengetahui mikroorganisme pembuat tempe, nata de coco, yogurt, tapai, dan kecap" />
+                <span class="text-sm font-medium text-slate-700">Saya mengetahui mikroorganisme pembuat tempe, nata de coco, yogurt, tapai, dan kecap.</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-bioteal-50 transition">
+                <input type="checkbox" class="ref-check w-5 h-5 accent-bioteal-600 rounded" value="Mengetahui penerapan bioteknologi di 5 bidang kehidupan" />
+                <span class="text-sm font-medium text-slate-700">Saya mengetahui penerapan bioteknologi di bidang pangan, industri, pertanian, peternakan, dan reproduksi.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 3. Pertanyaan Refleksi Singkat -->
+          <div class="space-y-4">
+            <div>
+              <label class="block font-bold text-sm text-navy-900 mb-1.5">3a. Produk bioteknologi apa yang paling sering kamu temui di rumah/sehari-hari?</label>
+              <textarea id="ref-q1" rows="2" placeholder="Contoh: Tempe, kecap, dan yogurt..."
+                class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-bioteal-600 outline-none text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-sm text-navy-900 mb-1.5">3b. Bagian materi mana yang paling menarik menurutmu?</label>
+              <textarea id="ref-q2" rows="2" placeholder="Contoh: Cara kerja rekayasa genetika membuat hormon insulin..."
+                class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-bioteal-600 outline-none text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-sm text-navy-900 mb-1.5">3c. Adakah pertanyaan atau hal yang ingin kamu pelajari lebih lanjut?</label>
+              <textarea id="ref-q3" rows="2" placeholder="Contoh: Bagaimana proses kloning hewan dilakukan?"
+                class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-bioteal-600 outline-none text-sm"></textarea>
+            </div>
+          </div>
+
+          <div id="ref-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-bold">
+            ⚠️ Pilih tingkat pemahamanmu terlebih dahulu ya!
+          </div>
+
+          <button onclick="generateSummaryCard()"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-bioteal-600 to-navy-900 text-white font-extrabold text-base shadow-lg hover:opacity-95 transition">
+            💾 Simpan & Lihat Kartu Ringkasan Belajar
+          </button>
+        </div>
+
+        <!-- Kartu Ringkasan Belajar (Printable) -->
+        <div id="print-summary-area" class="hidden bg-white rounded-3xl p-6 sm:p-8 border-2 border-navy-900 shadow-xl space-y-6 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-slate-200 pb-4 gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-bioteal-700">Kartu Ringkasan Belajar • IPA Kelas IX</span>
+              <h3 class="text-2xl font-black text-navy-900">Materi: Bioteknologi</h3>
+            </div>
+            <div class="text-left sm:text-right text-xs text-slate-500">
+              <p class="font-bold text-navy-900">SMPN 1 Kelumpang Barat</p>
+              <p>Guru IPA: Farida Andriana B.S</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs text-slate-500 font-semibold">Nama Siswa</p>
+              <p class="text-base font-black text-navy-900" id="sum-nama">-</p>
+              <p class="text-xs font-bold text-bioteal-700">No. Absen: <span id="sum-absen">-</span></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-bioteal-50 border border-bioteal-200">
+              <p class="text-xs text-bioteal-700 font-semibold">Skor Soal Latihan</p>
+              <p class="text-2xl font-black text-bioteal-700" id="sum-skor">Belum Dikerjakan</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-coral-50 border border-coral-200">
+              <p class="text-xs text-coral-700 font-semibold">Tingkat Pemahaman</p>
+              <p class="text-lg font-black text-coral-700" id="sum-mood">-</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div>
+              <p class="font-extrabold text-navy-900">Capaian Belajar Dikuasai:</p>
+              <ul id="sum-checks" class="list-disc list-inside text-slate-700 mt-1 space-y-1"></ul>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-xs font-bold text-slate-500">Produk di Sekitar:</p>
+                <p id="sum-q1" class="text-slate-800 font-medium mt-1">-</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-xs font-bold text-slate-500">Materi Paling Menarik:</p>
+                <p id="sum-q2" class="text-slate-800 font-medium mt-1">-</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="text-xs font-bold text-slate-500">Ingin Dipelajari Lanjut:</p>
+                <p id="sum-q3" class="text-slate-800 font-medium mt-1">-</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex justify-end no-print">
+            <button onclick="window.print()"
+              class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-bioteal-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+              <span>🖨️</span> Cetak / Simpan PDF
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Permanent Professional Footer -->
+    <footer class="bg-navy-900 text-white py-4 px-4 mt-auto no-print">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+        <p class="text-xs sm:text-sm font-bold tracking-wide">
+          Karya: <span class="text-amber-300">FARIDA ANDRIANA B.S</span> — Guru IPA, SMPN 1 KELUMPANG BARAT
+        </p>
+        <p class="text-xs text-slate-400">Media Pembelajaran Interaktif • IPA Kelas IX</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Celebration Modal (Reusable for Games) -->
+  <div id="win-modal" class="hidden fixed inset-0 z-50 bg-navy-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl animate-pop">
+      <div class="text-6xl mb-3" id="win-emoji">🏆</div>
+      <h3 class="text-2xl font-black text-navy-900" id="win-title">Luar Biasa!</h3>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base" id="win-desc">Kamu berhasil menyelesaikan tantangan!</p>
+      <div class="mt-6 flex gap-3 justify-center">
+        <button onclick="closeWinModal(true)" class="px-6 py-3 rounded-xl bg-bioteal-600 hover:bg-bioteal-700 text-white font-extrabold text-sm shadow transition">
+          🔄 Main Lagi
+        </button>
+        <button onclick="closeWinModal(false)" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /* ============================================================
+       1. STATE & WEB AUDIO API SOUND EFFECTS
+       ============================================================ */
+    const state = {
+      studentName: '',
+      studentAbsen: '',
+      soundEnabled: true,
+      quizScore: null,
+      selectedMood: '',
+      selectedMoodEmoji: '',
+      gameMode: 1, // 1 = Solo, 2 = 2 Player Split-Screen PID
+      activeGame: 'aducepat',
+    };
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'click') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.1);
+            g.gain.setValueAtTime(0.18, now + i * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+            o.start(now + i * 0.1);
+            o.stop(now + i * 0.1 + 0.35);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = state.soundEnabled ? 'Suara' : 'Mati';
+      if (state.soundEnabled) playSound('click');
+    }
+
+    /* ============================================================
+       2. INLINE SVG ILLUSTRATIONS (SHARP, ZERO EXTERNAL IMAGES)
+       ============================================================ */
+    const SVG_ASSETS = {
+      tempe: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="42" width="76" height="46" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+        <path d="M14 48 L30 32 L106 32 L90 48 Z" fill="#FDE68A" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M90 48 L106 32 L106 78 L90 88 Z" fill="#F59E0B" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="30" cy="58" r="5" fill="#D97706" opacity="0.65"/><circle cx="48" cy="64" r="5.5" fill="#B45309" opacity="0.6"/>
+        <circle cx="68" cy="56" r="4.5" fill="#D97706" opacity="0.65"/><circle cx="38" cy="76" r="5" fill="#B45309" opacity="0.6"/>
+        <circle cx="60" cy="76" r="5" fill="#D97706" opacity="0.65"/><circle cx="78" cy="72" r="4.5" fill="#B45309" opacity="0.6"/>
+        <path d="M22 65 Q36 55 50 68 T82 62" stroke="#FFFBEB" stroke-width="2" fill="none" opacity="0.9"/>
+      </svg>`,
+      nata: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 58 C18 92, 102 92, 102 58 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+        <ellipse cx="60" cy="58" rx="42" ry="12" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+        <rect x="34" y="42" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="2"/>
+        <rect x="52" y="38" width="18" height="18" rx="3" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="2"/>
+        <rect x="70" y="44" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="2"/>
+        <rect x="44" y="50" width="16" height="14" rx="3" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="2"/>
+        <rect x="62" y="51" width="16" height="14" rx="3" fill="#F8FAFC" stroke="#7DD3FC" stroke-width="2"/>
+      </svg>`,
+      yogurt: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 42 L38 96 C38 100, 82 100, 82 96 L90 42 Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="3"/>
+        <ellipse cx="60" cy="42" rx="30" ry="9" fill="#CCFBF1" stroke="#0D9488" stroke-width="3"/>
+        <path d="M34 65 L86 65 L84 82 L36 82 Z" fill="#14B8A6" opacity="0.25"/>
+        <path d="M68 42 L84 18" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="86" cy="17" rx="7" ry="4" transform="rotate(-35 86 17)" fill="#94A3B8"/>
+      </svg>`,
+      tapai: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect x="32" y="36" width="56" height="64" rx="12" fill="#FEF9C3" stroke="#CA8A04" stroke-width="3"/>
+        <rect x="28" y="24" width="64" height="14" rx="5" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+        <circle cx="48" cy="60" r="9" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+        <circle cx="68" cy="56" r="10" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+        <circle cx="56" cy="78" r="10" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+        <circle cx="72" cy="76" r="8" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+      </svg>`,
+      kecap: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect x="50" y="16" width="20" height="12" rx="3" fill="#DC2626"/>
+        <path d="M52 28 L52 44 C40 50, 36 62, 36 74 L36 96 C36 102, 84 102, 84 96 L84 74 C84 62, 80 50, 68 44 L68 28 Z" fill="#292524" stroke="#0F172A" stroke-width="3"/>
+        <rect x="42" y="64" width="36" height="22" rx="4" fill="#FEF3C7"/>
+        <line x1="48" y1="72" x2="72" y2="72" stroke="#92400E" stroke-width="3" stroke-linecap="round"/>
+        <line x1="52" y1="79" x2="68" y2="79" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+      insulin: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect x="44" y="18" width="32" height="12" rx="3" fill="#0D9488"/>
+        <rect x="48" y="30" width="24" height="10" fill="#94A3B8"/>
+        <rect x="36" y="40" width="48" height="62" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+        <rect x="40" y="66" width="40" height="32" rx="6" fill="#5EEAD4" opacity="0.6"/>
+        <rect x="42" y="52" width="36" height="20" rx="3" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="60" y="65" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0F766E">INSULIN</text>
+      </svg>`,
+      transgenik: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 98 Q60 88 96 98" stroke="#92400E" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <line x1="60" y1="94" x2="60" y2="36" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="60" cy="48" rx="14" ry="22" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/>
+        <path d="M60 72 C36 72, 28 52, 34 42 C46 44, 56 58, 60 72 Z" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>
+        <path d="M60 72 C84 72, 92 52, 86 42 C74 44, 64 58, 60 72 Z" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>
+        <circle cx="88" cy="28" r="12" fill="#0D9488"/>
+        <text x="88" y="32" text-anchor="middle" font-size="11" font-weight="900" fill="white">DNA</text>
+      </svg>`,
+      bayitabung: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="78" rx="38" ry="18" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+        <ellipse cx="60" cy="74" rx="32" ry="12" fill="#BAE6FD"/>
+        <circle cx="58" cy="74" r="9" fill="#F472B6" stroke="#DB2777" stroke-width="2"/>
+        <circle cx="58" cy="74" r="3" fill="#FFFFFF"/>
+        <path d="M70 58 L98 22" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+        <path d="M66 64 L74 54" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+      inseminasi: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect x="26" y="48" width="54" height="34" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+        <circle cx="42" cy="60" r="7" fill="#334155"/><circle cx="64" cy="70" r="6" fill="#334155"/>
+        <rect x="74" y="42" width="22" height="20" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+        <circle cx="88" cy="50" r="2.5" fill="#0F172A"/>
+        <line x1="36" y1="82" x2="36" y2="98" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+        <line x1="68" y1="82" x2="68" y2="98" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="30" cy="28" r="13" fill="#0D9488"/>
+        <text x="30" y="33" text-anchor="middle" font-size="14" fill="white">💉</text>
+      </svg>`
+    };
+
+    /* ============================================================
+       3. LOGIN & NAVIGATION LOGIC
+       ============================================================ */
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const absen = document.getElementById('input-absen').value.trim();
+      const errBox = document.getElementById('login-error');
+
+      if (!nama || !absen) {
+        errBox.classList.remove('hidden');
+        playSound('wrong');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      state.studentName = nama;
+      state.studentAbsen = absen;
+
+      document.getElementById('nav-student-name').textContent = nama;
+      document.getElementById('nav-student-absen').textContent = absen;
+      document.getElementById('nav-absen-badge').textContent = absen;
+
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      playSound('correct');
+      switchTab('identitas');
+    });
+
+    function logoutStudent() {
+      playSound('click');
+      stopActiveGameTimers();
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('input-nama').value = '';
+      document.getElementById('input-absen').value = '';
+    }
+
+    function switchTab(tabName) {
+      playSound('click');
+      stopActiveGameTimers();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-navy-900', 'text-white', 'shadow-md');
+        btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+      });
+      const activeBtn = document.getElementById('tab-' + tabName);
+      activeBtn.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+      activeBtn.classList.add('bg-navy-900', 'text-white', 'shadow-md');
+
+      if (tabName === 'game') {
+        renderGameStage();
+      }
+    }
+
+    /* ============================================================
+       4. MATERI INTERAKTIF DATA & RENDER
+       ============================================================ */
+    const KONVENSIONAL_ITEMS = [
+      { id: 'tempe', name: 'Tempe', microbe: 'Jamur Rhizopus oryzae', desc: 'Kedelai rebus difermentasi oleh hifa jamur Rhizopus oryzae sehingga biji kedelai menyatu padat dan proteinnya lebih mudah dicerna tubuh.' },
+      { id: 'nata', name: 'Nata de coco', microbe: 'Bakteri Acetobacter xylinum', desc: 'Air kelapa difermentasi oleh bakteri Acetobacter xylinum yang menghasilkan lapisan selulosa putih, kenyal, dan kaya serat.' },
+      { id: 'yogurt', name: 'Yogurt', microbe: 'Bakteri Lactobacillus bulgaricus', desc: 'Susu difermentasi oleh bakteri asam laktat sehingga menghasilkan rasa asam segar, tekstur kental, dan baik untuk pencernaan.' },
+      { id: 'tapai', name: 'Tapai', microbe: 'Ragi Saccharomyces cerevisiae', desc: 'Singkong atau ketan difermentasi ragi Saccharomyces cerevisiae yang mengubah karbohidrat menjadi gula dan sedikit alkohol.' },
+      { id: 'kecap', name: 'Kecap', microbe: 'Jamur Aspergillus wentii', desc: 'Kedelai hitam difermentasi oleh jamur Aspergillus wentii untuk memecah protein menjadi asam amino yang gurih.' }
+    ];
+
+    const MODERN_ITEMS = [
+      { id: 'insulin', name: 'Hormon Insulin Sintetik', tech: 'Rekayasa Genetika (DNA Rekombinan)', desc: 'Gen insulin manusia disisipkan ke plasmid bakteri sehingga bakteri memproduksi hormon insulin murni untuk terapi diabetes.' },
+      { id: 'transgenik', name: 'Tanaman Transgenik', tech: 'Sisipan Gen Unggul (DNA Plasmid)', desc: 'Tanaman (seperti jagung/kapas) yang disisipi gen tahan hama atau kekeringan agar hasil panen lebih melimpah.' },
+      { id: 'bayitabung', name: 'Bayi Tabung (IVF)', tech: 'Fertilisasi In Vitro di Cawan Petri', desc: 'Pembuahan sel telur dan sperma dilakukan di laboratorium steril sebelum embrio ditanam kembali ke rahim ibu.' },
+      { id: 'inseminasi', name: 'Inseminasi Buatan', tech: 'Teknologi Reproduksi Ternak Unggul', desc: 'Penyuntikan sperma ternak jantan unggul ke saluran reproduksi betina untuk menghasilkan keturunan berkualitas tinggi.' }
+    ];
+
+    function initMateri() {
+      document.getElementById('svg-preview-tempe').innerHTML = SVG_ASSETS.tempe;
+      document.getElementById('svg-preview-nata').innerHTML = SVG_ASSETS.nata;
+
+      // Render Konvensional Cards
+      const gridKonv = document.getElementById('grid-konvensional');
+      gridKonv.innerHTML = KONVENSIONAL_ITEMS.map((item, idx) => `
+        <button onclick="showKonvDetail(${idx})" class="konv-card bg-white p-4 rounded-2xl border-2 ${idx === 0 ? 'border-coral-500 ring-2 ring-coral-100' : 'border-slate-200'} hover:border-coral-500 transition text-center flex flex-col items-center">
+          <div class="w-16 h-16 mb-2">${SVG_ASSETS[item.id]}</div>
+          <h4 class="font-extrabold text-navy-900 text-sm">${item.name}</h4>
+          <p class="text-[11px] text-coral-600 font-semibold mt-0.5 italic">${item.microbe.replace('Jamur ', '').replace('Bakteri ', '').replace('Ragi ', '')}</p>
+        </button>
+      `).join('');
+      showKonvDetail(0, true);
+
+      // Render Modern Cards
+      const gridMod = document.getElementById('grid-modern');
+      gridMod.innerHTML = MODERN_ITEMS.map((item, idx) => `
+        <button onclick="showModDetail(${idx})" class="mod-card bg-white p-4 rounded-2xl border-2 ${idx === 0 ? 'border-bioteal-600 ring-2 ring-bioteal-100' : 'border-slate-200'} hover:border-bioteal-600 transition text-center flex flex-col items-center">
+          <div class="w-16 h-16 mb-2">${SVG_ASSETS[item.id]}</div>
+          <h4 class="font-extrabold text-navy-900 text-sm">${item.name}</h4>
+          <p class="text-[11px] text-bioteal-600 font-semibold mt-0.5">${item.tech.split(' ')[0]} ${item.tech.split(' ')[1]}</p>
+        </button>
+      `).join('');
+      showModDetail(0, true);
+
+      switchMateriSub('pengertian', true);
+    }
+
+    function switchMateriSub(subName, silent = false) {
+      if (!silent) playSound('click');
+      document.querySelectorAll('.materi-sub-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('materi-' + subName).classList.remove('hidden');
+
+      document.querySelectorAll('.materi-sub-btn').forEach(b => {
+        b.classList.remove('bg-bioteal-600', 'bg-coral-600', 'bg-navy-900', 'text-white', 'shadow');
+        b.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+      const active = document.getElementById('sub-' + subName);
+      active.classList.remove('text-slate-600', 'hover:bg-slate-100');
+      if (subName === 'konvensional') active.classList.add('bg-coral-600', 'text-white', 'shadow');
+      else if (subName === 'modern') active.classList.add('bg-bioteal-600', 'text-white', 'shadow');
+      else active.classList.add('bg-navy-900', 'text-white', 'shadow');
+    }
+
+    function showKonvDetail(idx, silent = false) {
+      if (!silent) playSound('click');
+      const item = KONVENSIONAL_ITEMS[idx];
+      document.getElementById('detail-konv-svg').innerHTML = SVG_ASSETS[item.id];
+      document.getElementById('detail-konv-title').textContent = item.name;
+      document.getElementById('detail-konv-microbe').textContent = 'Mikroorganisme: ' + item.microbe;
+      document.getElementById('detail-konv-desc').textContent = item.desc;
+      document.querySelectorAll('.konv-card').forEach((c, i) => {
+        c.className = `konv-card bg-white p-4 rounded-2xl border-2 ${i === idx ? 'border-coral-500 ring-2 ring-coral-100' : 'border-slate-200'} hover:border-coral-500 transition text-center flex flex-col items-center`;
+      });
+    }
+
+    function showModDetail(idx, silent = false) {
+      if (!silent) playSound('click');
+      const item = MODERN_ITEMS[idx];
+      document.getElementById('detail-mod-svg').innerHTML = SVG_ASSETS[item.id];
+      document.getElementById('detail-mod-title').textContent = item.name;
+      document.getElementById('detail-mod-tech').textContent = 'Teknologi: ' + item.tech;
+      document.getElementById('detail-mod-desc').textContent = item.desc;
+      document.querySelectorAll('.mod-card').forEach((c, i) => {
+        c.className = `mod-card bg-white p-4 rounded-2xl border-2 ${i === idx ? 'border-bioteal-600 ring-2 ring-bioteal-100' : 'border-slate-200'} hover:border-bioteal-600 transition text-center flex flex-col items-center`;
+      });
+    }
+
+    /* ============================================================
+       5. GAME EDUKASI ENGINE (1P & 2P SPLIT-SCREEN PID)
+       ============================================================ */
+    let activeTimers = [];
+    function stopActiveGameTimers() {
+      activeTimers.forEach(t => clearInterval(t));
+      activeTimers = [];
+    }
+
+    function setGameMode(mode) {
+      playSound('click');
+      state.gameMode = mode;
+      updateGameSelectorsUI();
+      renderGameStage();
+    }
+
+    function selectGame(gameKey) {
+      playSound('click');
+      state.activeGame = gameKey;
+      updateGameSelectorsUI();
+      renderGameStage();
+    }
+
+    function updateGameSelectorsUI() {
+      const b1 = document.getElementById('btn-mode-1p');
+      const b2 = document.getElementById('btn-mode-2p');
+      if (state.gameMode === 1) {
+        b1.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 bg-navy-900 text-white shadow';
+        b2.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-200';
+      } else {
+        b2.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 bg-gradient-to-r from-coral-600 to-bioteal-600 text-white shadow';
+        b1.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-200';
+      }
+
+      document.querySelectorAll('.game-card').forEach(c => {
+        c.classList.remove('border-bioteal-600', 'bg-bioteal-50', 'shadow-md');
+        c.classList.add('border-slate-200', 'bg-white');
+      });
+      const activeCard = document.getElementById('gcard-' + state.activeGame);
+      if (activeCard) {
+        activeCard.classList.remove('border-slate-200', 'bg-white');
+        activeCard.classList.add('border-bioteal-600', 'bg-bioteal-50', 'shadow-md');
+      }
+    }
+
+    function renderGameStage() {
+      stopActiveGameTimers();
+      if (state.activeGame === 'aducepat') startAduCepat();
+      else if (state.activeGame === 'tebakgambar') startTebakGambar();
+      else if (state.activeGame === 'puzzle') startPuzzleGame();
+      else if (state.activeGame === 'pilahcepat') startPilahCepat();
+    }
+
+    function triggerWinCelebration(title, desc, emoji = '🏆') {
+      playSound('win');
+      document.getElementById('win-emoji').textContent = emoji;
+      document.getElementById('win-title').textContent = title;
+      document.getElementById('win-desc').textContent = desc;
+      document.getElementById('win-modal').classList.remove('hidden');
+
+      // Confetti burst
+      const colors = ['#F97316', '#0D9488', '#FACC15', '#3B82F6', '#EC4899'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece rounded-sm';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.width = (8 + Math.random() * 8) + 'px';
+        el.style.height = (8 + Math.random() * 8) + 'px';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+    }
+
+    function closeWinModal(replay) {
+      document.getElementById('win-modal').classList.add('hidden');
+      if (replay) renderGameStage();
+    }
+
+    /* ---------- GAME 1: ADU CEPAT (KUIS KILAT) ---------- */
+    const ADU_CEPAT_QS = [
+      { q: 'Jamur yang berperan dalam pembuatan tempe adalah...', opts: ['Rhizopus oryzae', 'Acetobacter xylinum', 'Aspergillus wentii'], ans: 0 },
+      { q: 'Bakteri pembuat Nata de coco dari air kelapa adalah...', opts: ['Lactobacillus bulgaricus', 'Acetobacter xylinum', 'Saccharomyces cerevisiae'], ans: 1 },
+      { q: 'Bioteknologi yang menggunakan alat sederhana & biaya murah disebut...', opts: ['Modern', 'Rekayasa', 'Konvensional'], ans: 2 },
+      { q: 'Hormon insulin sintetik dibuat menggunakan teknologi...', opts: ['Fermentasi alami', 'Rekayasa genetika', 'Inseminasi buatan'], ans: 1 },
+      { q: 'Jamur pembuat kecap dari kedelai hitam adalah...', opts: ['Aspergillus wentii', 'Rhizopus oryzae', 'E. coli'], ans: 0 },
+      { q: 'Ragi yang digunakan dalam fermentasi tapai adalah...', opts: ['Acetobacter xylinum', 'Saccharomyces cerevisiae', 'Lactobacillus'], ans: 1 },
+      { q: 'Tanaman transgenik tahan hama termasuk penerapan di bidang...', opts: ['Pertanian', 'Peternakan', 'Reproduksi'], ans: 0 },
+      { q: 'Bayi tabung (IVF) termasuk contoh bioteknologi...', opts: ['Konvensional', 'Modern', 'Tradisional'], ans: 1 },
+      { q: 'Bakteri yang mengubah susu menjadi yogurt adalah...', opts: ['Lactobacillus bulgaricus', 'Rhizopus oryzae', 'Aspergillus wentii'], ans: 0 },
+      { q: 'Inseminasi buatan merupakan penerapan bioteknologi di bidang...', opts: ['Pangan', 'Industri', 'Peternakan'], ans: 2 }
+    ];
+
+    let acState = {};
+    function startAduCepat() {
+      const target = 5;
+      const shuffled = [...ADU_CEPAT_QS].sort(() => Math.random() - 0.5);
+      acState = { qs: shuffled, idx: 0, p1: 0, p2: 0, target, locked: false };
+      renderAduCepat();
+    }
+
+    function renderAduCepat() {
+      const stage = document.getElementById('game-stage');
+      const curQ = acState.qs[acState.idx % acState.qs.length];
+      const p1Pct = Math.min(100, (acState.p1 / acState.target) * 100);
+      const p2Pct = Math.min(100, (acState.p2 / acState.target) * 100);
+
+      if (state.gameMode === 1) {
+        stage.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-coral-100 text-coral-700 font-extrabold text-xs">⚡ ADU CEPAT • SOLO</span>
+              <span class="font-black text-navy-900">Skor: ${acState.p1} / ${acState.target}</span>
+            </div>
+            <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+              <div class="h-full bg-gradient-to-r from-coral-500 to-bioteal-500 transition-all duration-300" style="width:${p1Pct}%"></div>
+            </div>
+            <div class="p-6 rounded-2xl bg-navy-900 text-white text-center">
+              <p class="text-lg sm:text-xl font-extrabold">${curQ.q}</p>
+            </div>
+            <div class="grid grid-cols-1 gap-3">
+              ${curQ.opts.map((opt, i) => `
+                <button onclick="answerAduCepat(1, ${i})" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-bioteal-600 hover:bg-bioteal-50 font-bold text-base text-navy-900 transition active:scale-95">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="space-y-4">
+            <!-- Shared Question Header -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-navy-900 text-white text-center shadow">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">⚡ DUEL 2 PLAYER PID • CAPAI ${acState.target} POIN UNTUK MENANG!</span>
+              <p class="text-base sm:text-xl font-black mt-1">${curQ.q}</p>
+            </div>
+
+            <!-- Split Screen P1 (Left Coral) vs P2 (Right Teal) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Player 1 -->
+              <div class="bg-coral-50 border-2 border-coral-300 rounded-2xl p-4 space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="font-black text-coral-700">🟠 PEMAIN 1</span>
+                  <span class="font-black text-coral-700 text-lg">${acState.p1}/${acState.target}</span>
+                </div>
+                <div class="w-full h-4 bg-white rounded-full overflow-hidden border border-coral-200">
+                  <div class="h-full bg-coral-500 transition-all duration-300" style="width:${p1Pct}%"></div>
+                </div>
+                <div class="grid grid-cols-1 gap-2.5 pt-1">
+                  ${curQ.opts.map((opt, i) => `
+                    <button onclick="answerAduCepat(1, ${i})" class="p-4 rounded-xl bg-white border-2 border-coral-200 hover:bg-coral-500 hover:text-white font-extrabold text-sm sm:text-base text-navy-900 transition active:scale-95 shadow-sm">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Player 2 -->
+              <div class="bg-bioteal-50 border-2 border-bioteal-300 rounded-2xl p-4 space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="font-black text-bioteal-700">🟢 PEMAIN 2</span>
+                  <span class="font-black text-bioteal-700 text-lg">${acState.p2}/${acState.target}</span>
+                </div>
+                <div class="w-full h-4 bg-white rounded-full overflow-hidden border border-bioteal-200">
+                  <div class="h-full bg-bioteal-600 transition-all duration-300" style="width:${p2Pct}%"></div>
+                </div>
+                <div class="grid grid-cols-1 gap-2.5 pt-1">
+                  ${curQ.opts.map((opt, i) => `
+                    <button onclick="answerAduCepat(2, ${i})" class="p-4 rounded-xl bg-white border-2 border-bioteal-200 hover:bg-bioteal-600 hover:text-white font-extrabold text-sm sm:text-base text-navy-900 transition active:scale-95 shadow-sm">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function answerAduCepat(player, optIdx) {
+      if (acState.locked) return;
+      const curQ = acState.qs[acState.idx % acState.qs.length];
+      if (optIdx === curQ.ans) {
+        playSound('correct');
+        if (player === 1) acState.p1++;
+        else acState.p2++;
+
+        if (acState.p1 >= acState.target) {
+          triggerWinCelebration(state.gameMode === 1 ? 'Kamu Menang! ⚡' : '🟠 Pemain 1 Menang!', 'Kecepatan dan ketepatanmu luar biasa!');
+          return;
+        }
+        if (acState.p2 >= acState.target) {
+          triggerWinCelebration('🟢 Pemain 2 Menang!', 'Pemain 2 berhasil mencapai garis finis lebih dulu!');
+          return;
+        }
+        acState.idx++;
+        renderAduCepat();
+      } else {
+        playSound('wrong');
+      }
+    }
+
+    /* ---------- GAME 2: PILIHAN GAMBAR (TEBAK VISUAL) ---------- */
+    const VISUAL_QS = [
+      { svg: 'tempe', prompt: 'Apa nama produk ini & mikroorganismenya?', opts: ['Tempe (Rhizopus oryzae)', 'Tapai (Saccharomyces)', 'Kecap (Aspergillus)'], ans: 0 },
+      { svg: 'nata', prompt: 'Produk ini dibuat dengan bantuan bakteri...', opts: ['Lactobacillus bulgaricus', 'Acetobacter xylinum', 'Rhizopus oryzae'], ans: 1 },
+      { svg: 'insulin', prompt: 'Produk bioteknologi modern pada gambar adalah...', opts: ['Antibiotik', 'Vaksin Ternak', 'Hormon Insulin Sintetik'], ans: 2 },
+      { svg: 'yogurt', prompt: 'Termasuk jenis bioteknologi apakah produk ini?', opts: ['Konvensional (Fermentasi)', 'Modern (DNA Rekombinan)', 'Kloning'], ans: 0 },
+      { svg: 'transgenik', prompt: 'Gambar ini menunjukkan penerapan modern berupa...', opts: ['Hidroponik biasa', 'Tanaman Transgenik', 'Fermentasi kedelai'], ans: 1 },
+      { svg: 'kecap', prompt: 'Jamur yang berperan membuat produk ini adalah...', opts: ['Aspergillus wentii', 'Acetobacter xylinum', 'Saccharomyces cerevisiae'], ans: 0 },
+      { svg: 'bayitabung', prompt: 'Teknologi reproduksi pada gambar disebut...', opts: ['Inseminasi Buatan', 'Bayi Tabung (IVF)', 'Kultur Jaringan'], ans: 1 },
+      { svg: 'tapai', prompt: 'Mikroorganisme utama pembuat produk ini adalah...', opts: ['Rhizopus oryzae', 'Saccharomyces cerevisiae', 'Aspergillus wentii'], ans: 1 },
+      { svg: 'inseminasi', prompt: 'Penerapan bioteknologi peternakan ini adalah...', opts: ['Inseminasi Buatan', 'Fermentasi Susu', 'Bioremediasi'], ans: 0 }
+    ];
+
+    let tgState = {};
+    function startTebakGambar() {
+      const shuffled = [...VISUAL_QS].sort(() => Math.random() - 0.5);
+      tgState = { qs: shuffled, idx: 0, p1: 0, p2: 0, target: 5 };
+      renderTebakGambar();
+    }
+
+    function renderTebakGambar() {
+      const stage = document.getElementById('game-stage');
+      const cur = tgState.qs[tgState.idx % tgState.qs.length];
+
+      if (state.gameMode === 1) {
+        stage.innerHTML = `
+          <div class="max-w-xl mx-auto text-center space-y-5">
+            <div class="flex justify-between items-center">
+              <span class="px-3 py-1 rounded-full bg-bioteal-100 text-bioteal-700 font-extrabold text-xs">🖼️ TEBAK VISUAL • SOLO</span>
+              <span class="font-black text-navy-900">Skor: ${tgState.p1} / ${tgState.target}</span>
+            </div>
+            <div class="w-40 h-40 mx-auto bg-slate-50 rounded-3xl p-4 border-2 border-slate-200 shadow-inner">
+              ${SVG_ASSETS[cur.svg]}
+            </div>
+            <p class="font-extrabold text-navy-900 text-lg">${cur.prompt}</p>
+            <div class="grid grid-cols-1 gap-3">
+              ${cur.opts.map((o, i) => `
+                <button onclick="answerTebakGambar(1, ${i})" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-bioteal-600 hover:bg-bioteal-50 font-bold text-navy-900 transition active:scale-95">
+                  ${o}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div class="w-28 h-28 bg-white rounded-2xl p-2 border-2 border-slate-200 shadow-sm shrink-0">
+                ${SVG_ASSETS[cur.svg]}
+              </div>
+              <div class="text-center sm:text-left">
+                <span class="text-xs font-extrabold text-bioteal-700 uppercase">🖼️ TEBAK VISUAL 2P • TARGET ${tgState.target} POIN</span>
+                <p class="text-lg sm:text-xl font-black text-navy-900 mt-1">${cur.prompt}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-coral-50 border-2 border-coral-300 rounded-2xl p-4 space-y-2.5">
+                <div class="flex justify-between font-black text-coral-700"><span>🟠 PEMAIN 1</span><span>${tgState.p1}/${tgState.target}</span></div>
+                ${cur.opts.map((o, i) => `
+                  <button onclick="answerTebakGambar(1, ${i})" class="w-full p-3.5 rounded-xl bg-white border-2 border-coral-200 hover:bg-coral-500 hover:text-white font-bold text-sm text-navy-900 transition active:scale-95">${o}</button>
+                `).join('')}
+              </div>
+              <div class="bg-bioteal-50 border-2 border-bioteal-300 rounded-2xl p-4 space-y-2.5">
+                <div class="flex justify-between font-black text-bioteal-700"><span>🟢 PEMAIN 2</span><span>${tgState.p2}/${tgState.target}</span></div>
+                ${cur.opts.map((o, i) => `
+                  <button onclick="answerTebakGambar(2, ${i})" class="w-full p-3.5 rounded-xl bg-white border-2 border-bioteal-200 hover:bg-bioteal-600 hover:text-white font-bold text-sm text-navy-900 transition active:scale-95">${o}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function answerTebakGambar(player, idx) {
+      const cur = tgState.qs[tgState.idx % tgState.qs.length];
+      if (idx === cur.ans) {
+        playSound('correct');
+        if (player === 1) tgState.p1++;
+        else tgState.p2++;
+
+        if (tgState.p1 >= tgState.target) {
+          triggerWinCelebration(state.gameMode === 1 ? 'Hebat! Visual Dikuasai! 🖼️' : '🟠 Pemain 1 Menang!', 'Kamu mengenali produk bioteknologi dengan sangat tepat!');
+          return;
+        }
+        if (tgState.p2 >= tgState.target) {
+          triggerWinCelebration('🟢 Pemain 2 Menang!', 'Pemain 2 unggul dalam menebak ilustrasi bioteknologi!');
+          return;
+        }
+        tgState.idx++;
+        renderTebakGambar();
+      } else {
+        playSound('wrong');
+      }
+    }
+
+    /* ---------- GAME 3: SUSUN PUZZLE 3x3 (TAP-TO-SWAP PID FRIENDLY) ---------- */
+    const PUZZLE_SVG_INNER = `
+      <rect width="300" height="300" fill="#F0FDFA"/>
+      <rect x="0" y="0" width="300" height="70" fill="#0F172A"/>
+      <text x="150" y="45" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">BIOTEKNOLOGI</text>
+      <!-- Left Coral Block (Tempe) -->
+      <rect x="18" y="88" width="124" height="194" rx="16" fill="#FFEDD5" stroke="#EA580C" stroke-width="4"/>
+      <text x="80" y="116" text-anchor="middle" font-size="14" font-weight="900" fill="#C2410C">KONVENSIONAL</text>
+      <rect x="42" y="145" width="76" height="50" rx="8" fill="#FDE68A" stroke="#D97706" stroke-width="4"/>
+      <circle cx="62" cy="166" r="6" fill="#B45309"/><circle cx="84" cy="176" r="6" fill="#B45309"/><circle cx="98" cy="160" r="5" fill="#B45309"/>
+      <text x="80" y="230" text-anchor="middle" font-size="15" font-weight="800" fill="#9A3412">TEMPE</text>
+      <text x="80" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#EA580C">Fermentasi</text>
+      <!-- Right Teal Block (DNA) -->
+      <rect x="158" y="88" width="124" height="194" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="4"/>
+      <text x="220" y="116" text-anchor="middle" font-size="14" font-weight="900" fill="#0F766E">MODERN</text>
+      <path d="M192 135 C248 150, 248 180, 192 195 C248 210, 248 228, 192 238" stroke="#0D9488" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M248 135 C192 150, 192 180, 248 195 C192 210, 192 228, 248 238" stroke="#F97316" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <text x="220" y="264" text-anchor="middle" font-size="13" font-weight="900" fill="#0F766E">DNA &amp; GEN</text>
+    `;
+
+    let pzState = {};
+    function makeShuffledBoard() {
+      const arr = [0,1,2,3,4,5,6,7,8];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      if (arr.every((v, i) => v === i)) [arr[0], arr[1]] = [arr[1], arr[0]];
+      return arr;
+    }
+
+    function startPuzzleGame() {
+      pzState = {
+        p1: { board: makeShuffledBoard(), selected: null, moves: 0 },
+        p2: { board: makeShuffledBoard(), selected: null, moves: 0 }
+      };
+      renderPuzzleGame();
+    }
+
+    function renderPuzzleBoardHTML(playerNum, pObj, accentClass) {
+      return `
+        <div class="bg-slate-50 border-2 ${accentClass} rounded-2xl p-4 flex flex-col items-center">
+          <div class="w-full flex justify-between items-center mb-3">
+            <span class="font-black text-sm ${playerNum === 1 ? 'text-coral-700' : 'text-bioteal-700'}">
+              ${state.gameMode === 1 ? '🧩 PAPAN PUZZLE 3x3' : (playerNum === 1 ? '🟠 PEMAIN 1' : '🟢 PEMAIN 2')}
+            </span>
+            <span class="text-xs font-bold text-slate-500">Langkah: ${pObj.moves}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 w-full max-w-[300px] aspect-square bg-slate-200 p-1.5 rounded-xl">
+            ${pObj.board.map((tileIdx, pos) => {
+              const col = tileIdx % 3;
+              const row = Math.floor(tileIdx / 3);
+              const isSel = pObj.selected === pos;
+              return `
+                <button onclick="clickPuzzleTile(${playerNum}, ${pos})"
+                  class="relative rounded-lg overflow-hidden bg-white transition transform ${isSel ? 'ring-4 ring-amber-400 scale-95 z-10' : 'hover:opacity-90'}">
+                  <svg viewBox="${col * 100} ${row * 100} 100 100" class="w-full h-full block">${PUZZLE_SVG_INNER}</svg>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPuzzleGame() {
+      const stage = document.getElementById('game-stage');
+      const guideHTML = `
+        <div class="flex items-center justify-center gap-4 bg-slate-50 p-3 rounded-2xl border border-slate-200 mb-4">
+          <div class="w-16 h-16 rounded-xl overflow-hidden border-2 border-navy-900 shrink-0">
+            <svg viewBox="0 0 300 300" class="w-full h-full">${PUZZLE_SVG_INNER}</svg>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-600">
+            <p class="font-extrabold text-navy-900">Cara Main Puzzle (Ramah Sentuh PID):</p>
+            <p>Sentuh 1 kepingan, lalu sentuh kepingan lain untuk <strong>menukar posisinya</strong> hingga gambar tersusun rapi!</p>
+          </div>
+        </div>
+      `;
+
+      if (state.gameMode === 1) {
+        stage.innerHTML = guideHTML + `<div class="max-w-md mx-auto">${renderPuzzleBoardHTML(1, pzState.p1, 'border-bioteal-300')}</div>`;
+      } else {
+        stage.innerHTML = guideHTML + `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${renderPuzzleBoardHTML(1, pzState.p1, 'border-coral-300')}
+            ${renderPuzzleBoardHTML(2, pzState.p2, 'border-bioteal-300')}
+          </div>
+        `;
+      }
+    }
+
+    function clickPuzzleTile(playerNum, pos) {
+      playSound('click');
+      const pObj = playerNum === 1 ? pzState.p1 : pzState.p2;
+      if (pObj.selected === null) {
+        pObj.selected = pos;
+      } else if (pObj.selected === pos) {
+        pObj.selected = null;
+      } else {
+        [pObj.board[pObj.selected], pObj.board[pos]] = [pObj.board[pos], pObj.board[pObj.selected]];
+        pObj.selected = null;
+        pObj.moves++;
+
+        if (pObj.board.every((v, i) => v === i)) {
+          renderPuzzleGame();
+          const title = state.gameMode === 1 ? 'Puzzle Selesai! 🧩' : (playerNum === 1 ? '🟠 Pemain 1 Menang Puzzle!' : '🟢 Pemain 2 Menang Puzzle!');
+          triggerWinCelebration(title, `Diselesaikan dalam ${pObj.moves} langkah!`);
+          return;
+        }
+      }
+      renderPuzzleGame();
+    }
+
+    /* ---------- GAME 4: PILAH CEPAT (KONVENSIONAL VS MODERN) ---------- */
+    const PILAH_ITEMS = [
+      { text: 'Tempe (Rhizopus oryzae)', type: 'konv', icon: '🍲' },
+      { text: 'Hormon Insulin Sintetik', type: 'mod', icon: '💉' },
+      { text: 'Nata de coco (Acetobacter xylinum)', type: 'konv', icon: '🥥' },
+      { text: 'Tanaman Transgenik Tahan Hama', type: 'mod', icon: '🌽' },
+      { text: 'Yogurt (Lactobacillus bulgaricus)', type: 'konv', icon: '🥛' },
+      { text: 'Bayi Tabung (IVF)', type: 'mod', icon: '🧬' },
+      { text: 'Tapai (Saccharomyces cerevisiae)', type: 'konv', icon: '🫙' },
+      { text: 'Inseminasi Buatan', type: 'mod', icon: '🐄' },
+      { text: 'Kecap (Aspergillus wentii)', type: 'konv', icon: '🍾' },
+      { text: 'Alat Sederhana & Biaya Murah', type: 'konv', icon: '💰' },
+      { text: 'Rekayasa Genetika / DNA Rekombinan', type: 'mod', icon: '🔬' },
+      { text: 'Skala Industri Besar & Lab Steril', type: 'mod', icon: '🏭' }
+    ];
+
+    let pcState = {};
+    function startPilahCepat() {
+      stopActiveGameTimers();
+      pcState = {
+        timeLeft: 30,
+        p1: { score: 0, item: randomPilahItem() },
+        p2: { score: 0, item: randomPilahItem() }
+      };
+      renderPilahCepat();
+      const timer = setInterval(() => {
+        pcState.timeLeft--;
+        const el = document.getElementById('pilah-timer');
+        if (el) el.textContent = pcState.timeLeft + ' dtk';
+        if (pcState.timeLeft <= 0) {
+          stopActiveGameTimers();
+          if (state.gameMode === 1) {
+            triggerWinCelebration('Waktu Habis! ⏱️', `Skor akhir Pilah Cepat kamu: ${pcState.p1.score} poin!`);
+          } else {
+            const msg = pcState.p1.score > pcState.p2.score ? '🟠 Pemain 1 Menang!' : (pcState.p2.score > pcState.p1.score ? '🟢 Pemain 2 Menang!' : '🤝 Hasil Seri!');
+            triggerWinCelebration(msg, `Skor Akhir — Pemain 1: ${pcState.p1.score} | Pemain 2: ${pcState.p2.score}`);
+          }
+        }
+      }, 1000);
+      activeTimers.push(timer);
+    }
+
+    function randomPilahItem() {
+      return PILAH_ITEMS[Math.floor(Math.random() * PILAH_ITEMS.length)];
+    }
+
+    function renderPilahPanel(playerNum, pObj) {
+      const isP1 = playerNum === 1;
+      return `
+        <div class="${isP1 ? 'bg-coral-50 border-coral-300' : 'bg-bioteal-50 border-bioteal-300'} border-2 rounded-2xl p-5 flex flex-col justify-between space-y-5">
+          <div class="flex justify-between items-center">
+            <span class="font-black ${isP1 ? 'text-coral-700' : 'text-bioteal-700'}">${state.gameMode === 1 ? '⚖️ PILAH CEPAT' : (isP1 ? '🟠 PEMAIN 1' : '🟢 PEMAIN 2')}</span>
+            <span class="px-3 py-1 rounded-full bg-white font-black text-navy-900 shadow-sm">Skor: ${pObj.score}</span>
+          </div>
+          <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-200 min-h-[120px] flex flex-col items-center justify-center">
+            <div class="text-4xl mb-2">${pObj.item.icon}</div>
+            <p class="font-extrabold text-navy-900 text-base sm:text-lg">${pObj.item.text}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="answerPilah(${playerNum}, 'konv')" class="py-4 px-3 rounded-xl bg-coral-600 hover:bg-coral-700 text-white font-black text-sm sm:text-base shadow active:scale-95 transition">
+              KONVENSIONAL
+            </button>
+            <button onclick="answerPilah(${playerNum}, 'mod')" class="py-4 px-3 rounded-xl bg-bioteal-600 hover:bg-bioteal-700 text-white font-black text-sm sm:text-base shadow active:scale-95 transition">
+              MODERN
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPilahCepat() {
+      const stage = document.getElementById('game-stage');
+      const header = `
+        <div class="flex items-center justify-between bg-navy-900 text-white px-5 py-3 rounded-2xl mb-4">
+          <span class="font-bold text-sm">Pilah sebanyak mungkin sebelum waktu habis!</span>
+          <span id="pilah-timer" class="px-3.5 py-1 rounded-xl bg-amber-400 text-navy-900 font-black text-base">${pcState.timeLeft} dtk</span>
+        </div>
+      `;
+      if (state.gameMode === 1) {
+        stage.innerHTML = header + `<div class="max-w-lg mx-auto">${renderPilahPanel(1, pcState.p1)}</div>`;
+      } else {
+        stage.innerHTML = header + `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${renderPilahPanel(1, pcState.p1)}
+            ${renderPilahPanel(2, pcState.p2)}
+          </div>
+        `;
+      }
+    }
+
+    function answerPilah(playerNum, choice) {
+      const pObj = playerNum === 1 ? pcState.p1 : pcState.p2;
+      if (choice === pObj.item.type) {
+        playSound('correct');
+        pObj.score += 10;
+      } else {
+        playSound('wrong');
+        pObj.score = Math.max(0, pObj.score - 5);
+      }
+      pObj.item = randomPilahItem();
+      renderPilahCepat();
+    }
+
+    /* ============================================================
+       6. SOAL LATIHAN (10 PILGAN + 5 ISIAN SINGKAT)
+       ============================================================ */
+    const MC_QUESTIONS = [
+      {
+        q: 'Pemanfaatan makhluk hidup (secara utuh atau bagian sel/DNA) melalui prinsip ilmiah untuk menghasilkan produk dan jasa bermanfaat bagi manusia disebut...',
+        opts: ['Ekologi', 'Bioteknologi', 'Taksonomi', 'Evolusi'],
+        ans: 1,
+        exp: 'Bioteknologi menggabungkan makhluk hidup (bio) dan teknologi untuk menghasilkan produk/jasa bermanfaat.'
+      },
+      {
+        q: 'Mikroorganisme yang berperan dalam proses fermentasi kedelai menjadi tempe adalah...',
+        opts: ['Acetobacter xylinum', 'Lactobacillus bulgaricus', 'Rhizopus oryzae', 'Aspergillus wentii'],
+        ans: 2,
+        exp: 'Jamur Rhizopus oryzae membentuk hifa yang menyatukan biji kedelai menjadi tempe.'
+      },
+      {
+        q: 'Pembuatan nata de coco dari air kelapa memanfaatkan aktivitas bakteri...',
+        opts: ['Acetobacter xylinum', 'Saccharomyces cerevisiae', 'Rhizopus oryzae', 'Escherichia coli'],
+        ans: 0,
+        exp: 'Bakteri Acetobacter xylinum memfermentasi air kelapa menjadi lapisan selulosa nata de coco.'
+      },
+      {
+        q: 'Berikut ini yang merupakan ciri-ciri bioteknologi konvensional adalah...',
+        opts: ['Menggunakan rekayasa genetika DNA', 'Membutuhkan peralatan canggih dan lab steril', 'Memanfaatkan organisme utuh, fermentasi alami, dan biaya murah', 'Memerlukan keahlian khusus dan skala industri besar'],
+        ans: 2,
+        exp: 'Bioteknologi konvensional menggunakan organisme utuh secara alami, alat sederhana, biaya murah, dan skala kecil.'
+      },
+      {
+        q: 'Manakah kelompok produk berikut yang semuanya termasuk bioteknologi konvensional?',
+        opts: ['Tempe, yogurt, dan hormon insulin', 'Nata de coco, tapai, dan kecap', 'Bayi tabung, kecap, dan tempe', 'Tanaman transgenik, yogurt, dan tapai'],
+        ans: 1,
+        exp: 'Nata de coco, tapai, dan kecap semuanya dibuat melalui fermentasi alami (konvensional).'
+      },
+      {
+        q: 'Ciri utama yang membedakan bioteknologi modern dengan konvensional adalah...',
+        opts: ['Menggunakan bagian sel/gen melalui rekayasa genetika', 'Tidak memerlukan mikroorganisme sama sekali', 'Hanya dilakukan dalam skala rumah tangga', 'Menggunakan peralatan sederhana tanpa keahlian khusus'],
+        ans: 0,
+        exp: 'Bioteknologi modern memanfaatkan bagian sel/DNA melalui rekayasa genetika atau teknologi reproduksi.'
+      },
+      {
+        q: 'Produk bioteknologi modern yang sangat membantu penderita diabetes melitus adalah...',
+        opts: ['Inseminasi buatan', 'Hormon insulin sintetik', 'Tanaman transgenik', 'Nata de coco'],
+        ans: 1,
+        exp: 'Hormon insulin sintetik dihasilkan melalui rekayasa genetika DNA rekombinan pada bakteri.'
+      },
+      {
+        q: 'Perbedaan skala produksi dan biaya antara bioteknologi konvensional dan modern adalah...',
+        opts: ['Konvensional mahal & besar; Modern murah & kecil', 'Keduanya selalu berbiaya murah', 'Konvensional murah & skala kecil; Modern mahal & skala besar', 'Modern tidak memerlukan biaya produksi'],
+        ans: 2,
+        exp: 'Konvensional berbiaya relatif murah dengan skala kecil, sedangkan modern berbiaya tinggi dengan skala industri besar.'
+      },
+      {
+        q: 'Pengembangan tanaman jagung transgenik yang tahan terhadap serangan hama merupakan penerapan bioteknologi di bidang...',
+        opts: ['Peternakan', 'Pertanian', 'Industri', 'Reproduksi'],
+        ans: 1,
+        exp: 'Tanaman transgenik tahan hama adalah penerapan bioteknologi di bidang pertanian.'
+      },
+      {
+        q: 'Teknologi bayi tabung (IVF) merupakan contoh penerapan bioteknologi modern pada bidang...',
+        opts: ['Pangan', 'Pertanian', 'Reproduksi', 'Industri'],
+        ans: 2,
+        exp: 'Bayi tabung (IVF) adalah penerapan bioteknologi modern di bidang reproduksi/kesehatan.'
+      }
+    ];
+
+    const SHORT_QUESTIONS = [
+      {
+        q: 'Sebutkan nama jamur yang digunakan dalam pembuatan kecap!',
+        keywords: ['aspergillus', 'wentii'],
+        answerText: 'Aspergillus wentii',
+        exp: 'Jamur Aspergillus wentii memfermentasi kedelai hitam menjadi kecap.'
+      },
+      {
+        q: 'Apa nama bakteri yang digunakan untuk memfermentasi susu menjadi yogurt?',
+        keywords: ['lactobacillus', 'bulgaricus'],
+        answerText: 'Lactobacillus bulgaricus',
+        exp: 'Bakteri Lactobacillus bulgaricus mengubah laktosa susu menjadi asam laktat pada yogurt.'
+      },
+      {
+        q: 'Ragi Saccharomyces cerevisiae dimanfaatkan untuk membuat produk makanan fermentasi berupa...',
+        keywords: ['tapai', 'tape', 'roti'],
+        answerText: 'Tapai (atau Tape)',
+        exp: 'Saccharomyces cerevisiae adalah ragi utama dalam fermentasi tapai singkong/ketan.'
+      },
+      {
+        q: 'Teknologi penyuntikan sperma ternak jantan unggul ke saluran reproduksi betina disebut...',
+        keywords: ['inseminasi'],
+        answerText: 'Inseminasi buatan',
+        exp: 'Inseminasi buatan digunakan di bidang peternakan untuk menghasilkan ternak unggul.'
+      },
+      {
+        q: 'Bioteknologi yang memanfaatkan rekayasa genetika dengan alat canggih dan keahlian khusus disebut bioteknologi...',
+        keywords: ['modern'],
+        answerText: 'Modern',
+        exp: 'Bioteknologi modern melibatkan rekayasa genetika/DNA, alat canggih, dan keahlian khusus.'
+      }
+    ];
+
+    function renderQuiz() {
+      const mcContainer = document.getElementById('mc-questions-container');
+      mcContainer.innerHTML = MC_QUESTIONS.map((item, idx) => `
+        <div id="mc-box-${idx}" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <p class="font-bold text-navy-900 text-sm sm:text-base">${idx + 1}. ${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.opts.map((opt, oIdx) => `
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-bioteal-500 transition">
+                <input type="radio" name="mc-${idx}" value="${oIdx}" class="w-4 h-4 accent-bioteal-600" />
+                <span class="text-sm text-slate-700 font-medium"><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="mc-fb-${idx}" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+        </div>
+      `).join('');
+
+      const shortContainer = document.getElementById('short-questions-container');
+      shortContainer.innerHTML = SHORT_QUESTIONS.map((item, idx) => `
+        <div id="short-box-${idx}" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <label for="short-in-${idx}" class="block font-bold text-navy-900 text-sm sm:text-base">${idx + 1}. ${item.q}</label>
+          <input type="text" id="short-in-${idx}" placeholder="Ketik jawaban singkat di sini..."
+            class="w-full sm:w-2/3 px-4 py-3 rounded-xl bg-white border-2 border-slate-200 focus:border-bioteal-600 outline-none text-sm font-medium" />
+          <div id="short-fb-${idx}" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+        </div>
+      `).join('');
+    }
+
+    function gradeQuiz() {
+      let mcCorrect = 0;
+      MC_QUESTIONS.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="mc-${idx}"]:checked`);
+        const fb = document.getElementById(`mc-fb-${idx}`);
+        fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-red-50', 'text-red-800');
+        if (selected && parseInt(selected.value) === item.ans) {
+          mcCorrect++;
+          fb.classList.add('bg-emerald-50', 'text-emerald-800');
+          fb.innerHTML = `✅ Benar! ${item.exp}`;
+        } else {
+          fb.classList.add('bg-red-50', 'text-red-800');
+          fb.innerHTML = `❌ Belum tepat. Jawaban benar: <strong>${String.fromCharCode(65 + item.ans)}. ${item.opts[item.ans]}</strong> — ${item.exp}`;
+        }
+      });
+
+      let shortCorrect = 0;
+      SHORT_QUESTIONS.forEach((item, idx) => {
+        const val = document.getElementById(`short-in-${idx}`).value.trim().toLowerCase();
+        const fb = document.getElementById(`short-fb-${idx}`);
+        fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-red-50', 'text-red-800');
+        const isRight = val.length > 0 && item.keywords.some(kw => val.includes(kw));
+        if (isRight) {
+          shortCorrect++;
+          fb.classList.add('bg-emerald-50', 'text-emerald-800');
+          fb.innerHTML = `✅ Benar! (${item.answerText}) — ${item.exp}`;
+        } else {
+          fb.classList.add('bg-red-50', 'text-red-800');
+          fb.innerHTML = `❌ Belum tepat. Jawaban yang diharapkan: <strong>${item.answerText}</strong> — ${item.exp}`;
+        }
+      });
+
+      // Scoring: 10 MC * 6 pts = 60, 5 Short * 8 pts = 40 => Total 100
+      const totalScore = (mcCorrect * 6) + (shortCorrect * 8);
+      state.quizScore = totalScore;
+
+      document.getElementById('quiz-score-pill').classList.remove('hidden');
+      document.getElementById('quiz-score-display').textContent = totalScore;
+      document.getElementById('quiz-result-banner').classList.remove('hidden');
+      document.getElementById('quiz-feedback-title').textContent = totalScore >= 80 ? '🎉 Sangat Memuaskan!' : (totalScore >= 60 ? '👍 Cukup Baik!' : '💪 Ayo Belajar Lagi!');
+      document.getElementById('quiz-feedback-detail').textContent = `Nilai Total: ${totalScore}/100 (Pilihan Ganda benar ${mcCorrect}/10 • Isian Singkat benar ${shortCorrect}/5).`;
+
+      playSound(totalScore >= 70 ? 'win' : 'correct');
+      document.getElementById('panel-latihan').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      playSound('click');
+      state.quizScore = null;
+      document.getElementById('quiz-score-pill').classList.add('hidden');
+      document.getElementById('quiz-result-banner').classList.add('hidden');
+      renderQuiz();
+    }
+
+    /* ============================================================
+       7. REFLEKSI & KARTU RINGKASAN BELAJAR
+       ============================================================ */
+    function selectMood(label, emoji) {
+      playSound('click');
+      state.selectedMood = label;
+      state.selectedMoodEmoji = emoji;
+      document.getElementById('ref-error').classList.add('hidden');
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.classList.remove('border-bioteal-600', 'bg-bioteal-50', 'ring-2', 'ring-bioteal-200');
+        btn.classList.add('border-slate-200');
+      });
+      event.currentTarget.classList.remove('border-slate-200');
+      event.currentTarget.classList.add('border-bioteal-600', 'bg-bioteal-50', 'ring-2', 'ring-bioteal-200');
+    }
+
+    function generateSummaryCard() {
+      if (!state.selectedMood) {
+        document.getElementById('ref-error').classList.remove('hidden');
+        playSound('wrong');
+        return;
+      }
+      playSound('win');
+
+      document.getElementById('sum-nama').textContent = state.studentName;
+      document.getElementById('sum-absen').textContent = state.studentAbsen;
+      document.getElementById('sum-skor').textContent = state.quizScore !== null ? `${state.quizScore} / 100` : 'Belum Dikerjakan';
+      document.getElementById('sum-mood').textContent = `${state.selectedMoodEmoji} ${state.selectedMood}`;
+
+      const checks = Array.from(document.querySelectorAll('.ref-check:checked')).map(c => c.value);
+      const listEl = document.getElementById('sum-checks');
+      listEl.innerHTML = checks.length > 0
+        ? checks.map(c => `<li>${c}</li>`).join('')
+        : '<li class="text-slate-400 italic">Belum ada capaian yang dicentang.</li>';
+
+      document.getElementById('sum-q1').textContent = document.getElementById('ref-q1').value.trim() || '-';
+      document.getElementById('sum-q2').textContent = document.getElementById('ref-q2').value.trim() || '-';
+      document.getElementById('sum-q3').textContent = document.getElementById('ref-q3').value.trim() || '-';
+
+      const card = document.getElementById('print-summary-area');
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       8. INITIALIZATION ON LOAD
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      initMateri();
+      renderQuiz();
+      updateGameSelectorsUI();
+    });
+  </script>
+</body>
+</html>
